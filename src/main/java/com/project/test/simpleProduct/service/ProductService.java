@@ -43,14 +43,14 @@ public class ProductService {
                 throw new ProcessException(HttpStatus.BAD_REQUEST,"Product name must be identical");
 
             product.setUpdatedAt(LocalDateTime.now());
-            product.setUpdatedBy("devupdate");
+            product.setUpdatedBy(CommonUtil.getCurrentUsername());
         } else { //otherwise, create a new record
             if (productRepository.existsByName(payload.productName()))
                 throw new ProcessException(HttpStatus.BAD_REQUEST,"Product name must be identical");
 
             product = new ProductEntity();
             product.setCreatedAt(LocalDateTime.now());
-            product.setCreatedBy("dev");
+            product.setCreatedBy(CommonUtil.getCurrentUsername());
         }
 
         if (payload.price().compareTo(BigDecimal.ZERO) <= 0)
