@@ -46,7 +46,7 @@ public class ProductSpecification {
             throw new ProcessException(HttpStatus.BAD_REQUEST,"Price range is not valid");
 
         if (from != null){
-            if (from.compareTo(to) < 0)
+            if (from.compareTo(to) >= 0)
                 throw new ProcessException(HttpStatus.BAD_REQUEST,"Price range is not valid");
 
             return true; //if all validation passed, then return true

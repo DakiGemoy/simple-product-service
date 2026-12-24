@@ -1,3 +1,5 @@
+# Welcome to the simple product service. Please kindly read this notes before you explore this project.
+
 # 1. Application Name & Summary
 This is a backend service application for simple-product application. 
 This application is aim to be a simple full CRUD with proper authentication & handling in this project.
@@ -22,6 +24,8 @@ If you don't want to create new database, then you can replace with your existin
 After you've executed all create table element in that sql file, we can move to build compile this project.
 Make sure you have a jdk21, then running 'mvn clean install' for build this package.
 After success for build and compile, you can run this project with configure database pointing that you've adjust with your local database.
+
+Run the test suite and enforce the minimum 80% line coverage with `mvn verify` (or `.\mvnw.cmd verify` on Windows). The JaCoCo HTML report is generated at `target/site/jacoco/index.html`.
 
 # 4. Run Application
 This application will be run and ready for service in default port 8080 without any context.
